@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brief Decoder HTML Demo - Google Cloud Rapid Agent Hackathon</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #667085;
+      --line: #d8dee8;
+      --paper: #f6f7fb;
+      --panel: #ffffff;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --green: #047857;
+      --green-soft: #d1fae5;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --shadow: 0 20px 70px rgba(16, 24, 40, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    .report { max-width: 1160px; margin: 0 auto; padding: 40px 24px 72px; }
+    .report-header {
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+      box-shadow: var(--shadow);
+    }
+    .eyebrow { margin: 0 0 10px; color: var(--blue); font-size: 13px; font-weight: 800; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; line-height: 1.16; letter-spacing: 0; }
+    h1 { max-width: 900px; font-size: 40px; }
+    h2 { margin-bottom: 18px; font-size: 26px; }
+    h3 { margin-bottom: 10px; font-size: 18px; }
+    .core-task { max-width: 920px; margin: 18px 0 0; color: var(--muted); font-size: 18px; }
+    .summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0; }
+    .metric { padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06); }
+    .metric span { display: block; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .metric strong { display: block; margin-top: 6px; font-size: 20px; line-height: 1.25; }
+    .layout { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: start; }
+    .toc { position: sticky; top: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+    .toc a { display: block; padding: 8px 10px; border-radius: 8px; color: var(--muted); font-size: 14px; }
+    .toc a:hover { background: var(--blue-soft); color: var(--blue); }
+    section { margin-bottom: 22px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: 0 8px 28px rgba(16, 24, 40, 0.06); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcff; }
+    .card p { margin: 0; }
+    .card .muted { margin-top: 8px; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #f3f6fb; color: #344054; font-size: 13px; font-weight: 800; }
+    tr:last-child td { border-bottom: 0; }
+    .badge { display: inline-flex; align-items: center; min-height: 26px; padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .risk-high { background: var(--red-soft); color: var(--red); }
+    .risk-med { background: var(--amber-soft); color: var(--amber); }
+    .risk-low { background: var(--blue-soft); color: var(--blue); }
+    .inferred { background: var(--purple-soft); color: var(--purple); }
+    .ok { background: var(--green-soft); color: var(--green); }
+    .evidence { margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .priority { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .priority .p0 { border-top: 5px solid var(--red); }
+    .priority .p1 { border-top: 5px solid var(--blue); }
+    .priority .p2 { border-top: 5px solid var(--green); }
+    ol, ul { margin: 0; padding-left: 22px; }
+    li + li { margin-top: 8px; }
+    .checklist label { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid #edf0f5; }
+    .checklist label:last-child { border-bottom: 0; }
+    .checklist input { margin-top: 5px; }
+    .checked { color: var(--muted); text-decoration: line-through; }
+    .source-note { margin-top: 28px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 900px) {
+      .summary-strip, .layout, .grid-2, .grid-3, .priority { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      h1 { font-size: 31px; }
+    }
+    @media print {
+      body { background: white; }
+      .report { max-width: none; padding: 0; }
+      .toc, .source-note { display: none; }
+      .layout { display: block; }
+      section, .report-header, .metric { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="report">
+    <header class="report-header">
+      <p class="eyebrow">Brief Decode HTML Demo</p>
+      <h1>Google Cloud Rapid Agent Hackathon</h1>
+      <p class="core-task">Build and submit a functional AI agent for a real-world challenge. The agent must use Gemini, Google Cloud Agent Builder, and a meaningful partner MCP integration, then be submitted with a hosted project, public repo, visible license, demo video, track selection, and Devpost form.</p>
+    </header>
+
+    <div class="summary-strip">
+      <div class="metric"><span>Deadline</span><strong>Jun 11, 2026 @ 2:00pm PDT</strong></div>
+      <div class="metric"><span>High-risk requirements</span><strong>6</strong></div>
+      <div class="metric"><span>Deliverables</span><strong>6</strong></div>
+      <div class="metric"><span>P0 blockers</span><strong>3</strong></div>
+    </div>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Report navigation">
+        <a href="#core">Core Task</a>
+        <a href="#non-negotiables">Non-negotiables</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#constraints">Constraints</a>
+        <a href="#criteria">Implied Criteria</a>
+        <a href="#ambiguities">Ambiguities</a>
+        <a href="#priority">Priority Map</a>
+        <a href="#actions">Action Plan</a>
+        <a href="#checklist">Quick Checklist</a>
+      </nav>
+
+      <div>
+        <section id="core">
+          <h2>1. Core Task</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Surface task</h3>
+              <p>Submit a working AI agent project to the Google Cloud Rapid Agent Hackathon.</p>
+              <p class="evidence">Evidence: The page asks builders to create a functional agent and submit it by the listed Devpost deadline.</p>
+            </div>
+            <div class="card">
+              <h3>Deeper success condition</h3>
+              <p>Show an agent that moves beyond chat: it should plan, use tools, complete multi-step goals, and remain under user oversight.</p>
+              <p class="evidence">Evidence: The challenge describes agents that reason, plan, execute tasks, and keep the user in control.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="non-negotiables">
+          <h2>2. Non-negotiables</h2>
+          <table>
+            <thead><tr><th>Category</th><th>Requirement</th><th>Risk</th><th>Evidence clue</th></tr></thead>
+            <tbody>
+              <tr><td>Deadline</td><td>Submit by Jun 11, 2026 @ 2:00pm PDT.</td><td><span class="badge risk-high">High</span></td><td>Deadline is shown in the hackathon header and schedule.</td></tr>
+              <tr><td>Core build</td><td>Build a functional agent powered by Gemini and Google Cloud Agent Builder.</td><td><span class="badge risk-high">High</span></td><td>The "What to Build" section specifies Gemini and Google Cloud Agent Builder.</td></tr>
+              <tr><td>Partner integration</td><td>Integrate at least one participating partner's MCP server.</td><td><span class="badge risk-high">High</span></td><td>The requirements mention Partner Power and meaningful MCP integration.</td></tr>
+              <tr><td>Repository</td><td>Submit a public open-source code repository for judging and testing.</td><td><span class="badge risk-high">High</span></td><td>The submission list requires an open-source repo.</td></tr>
+              <tr><td>License</td><td>The repo needs a complete, visible open-source license file.</td><td><span class="badge risk-high">High</span></td><td>The submission instructions say the license should be detectable and visible near the repo top.</td></tr>
+              <tr><td>Eligibility</td><td>Participants must be above legal age of majority; specific countries/territories are excluded.</td><td><span class="badge risk-high">High</span></td><td>The "Who can participate" section lists age and territory restrictions.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="deliverables">
+          <h2>3. Deliverables</h2>
+          <table>
+            <thead><tr><th>Deliverable</th><th>Format</th><th>Deadline</th><th>Status</th><th>Evidence clue</th></tr></thead>
+            <tbody>
+              <tr><td>Hosted project</td><td>URL</td><td>Jun 11, 2026 @ 2:00pm PDT</td><td><span class="badge ok">Explicit</span></td><td>"Include a URL to the hosted Project."</td></tr>
+              <tr><td>Code repository</td><td>Public open-source repo</td><td>Jun 11, 2026 @ 2:00pm PDT</td><td><span class="badge ok">Explicit</span></td><td>The project must include a URL to an open-source code repository.</td></tr>
+              <tr><td>License file</td><td>Complete visible open-source license</td><td>Jun 11, 2026 @ 2:00pm PDT</td><td><span class="badge ok">Explicit</span></td><td>The repo license must be detectable and visible.</td></tr>
+              <tr><td>Demo video</td><td>About 3 minutes</td><td>Jun 11, 2026 @ 2:00pm PDT</td><td><span class="badge ok">Explicit</span></td><td>The submission list asks for a ~3 minute demo video.</td></tr>
+              <tr><td>Track selection</td><td>Choose partner track</td><td>Jun 11, 2026 @ 2:00pm PDT</td><td><span class="badge ok">Explicit</span></td><td>Participants submit to a partner bucket/track.</td></tr>
+              <tr><td>Devpost form</td><td>Completed submission form</td><td>Jun 11, 2026 @ 2:00pm PDT</td><td><span class="badge ok">Explicit</span></td><td>The page requires a completed Devpost submission form.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="constraints">
+          <h2>4. Constraints</h2>
+          <div class="grid-3">
+            <div class="card"><h3>Time</h3><ul><li>Deadline: Jun 11, 2026 @ 2:00pm PDT.</li><li>The page shows the hackathon as online and public.</li></ul></div>
+            <div class="card"><h3>Technology</h3><ul><li>Gemini.</li><li>Google Cloud Agent Builder.</li><li>At least one partner MCP server.</li></ul></div>
+            <div class="card"><h3>Competition system</h3><ul><li>Partner bucket judging.</li><li>Prize tiers per partner bucket.</li><li>Track choice affects judging set.</li></ul></div>
+          </div>
+        </section>
+
+        <section id="criteria">
+          <h2>5. Implied Criteria</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h3><span class="badge inferred">Suggested by the brief</span> Not just a chatbot</h3>
+              <p>The project should demonstrate tool use and task completion rather than only answering questions.</p>
+              <p class="evidence">Evidence: The challenge explicitly says to move beyond chat and accomplish tasks.</p>
+            </div>
+            <div class="card">
+              <h3><span class="badge inferred">Suggested by the brief</span> Meaningful MCP use</h3>
+              <p>The partner integration should be central to the agent's capability, not a token add-on.</p>
+              <p class="evidence">Evidence: The page says partner MCP servers give agents their "superpowers."</p>
+            </div>
+            <div class="card">
+              <h3><span class="badge inferred">Suggested by the brief</span> Demo must prove execution</h3>
+              <p>The video should show the agent planning and completing a multi-step task.</p>
+              <p class="evidence">Evidence: Judging includes technological implementation, design, impact, and idea quality.</p>
+            </div>
+            <div class="card">
+              <h3><span class="badge inferred">Suggested by the brief</span> Track fit matters</h3>
+              <p>Because judging happens inside partner buckets, the project should match the chosen partner's strengths.</p>
+              <p class="evidence">Evidence: The page explains the partner bucket system and says builders compete within the partner category used.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="ambiguities">
+          <h2>6. Ambiguities</h2>
+          <table>
+            <thead><tr><th>Ambiguous point</th><th>Why ambiguous</th><th>Question to ask</th><th>Priority</th></tr></thead>
+            <tbody>
+              <tr><td>Functional threshold</td><td>"Functional agent" can mean different levels of working completeness.</td><td>What minimum hosted functionality must be live for judging?</td><td><span class="badge risk-high">P0</span></td></tr>
+              <tr><td>Track fit</td><td>Partner buckets shape the judging set.</td><td>Which partner MCP server best fits the problem and gives the strongest judging context?</td><td><span class="badge risk-high">P0</span></td></tr>
+              <tr><td>License acceptability</td><td>The page requires a visible open-source license but does not list preferred licenses in the overview.</td><td>Which license types are accepted, and how will visibility be checked?</td><td><span class="badge risk-med">P1</span></td></tr>
+              <tr><td>Demo content</td><td>The video length is specified, but not the required scenario structure.</td><td>Should the demo show setup, architecture, live task execution, or all three?</td><td><span class="badge risk-med">P1</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="priority">
+          <h2>7. Priority Map</h2>
+          <div class="priority">
+            <div class="card p0"><h3>P0 Blockers</h3><ul><li>Confirm eligibility and territory restrictions.</li><li>Choose partner track and MCP server.</li><li>Define a real-world task the agent can complete end-to-end.</li></ul></div>
+            <div class="card p1"><h3>P1 Core Delivery</h3><ul><li>Build hosted prototype with Gemini and Agent Builder.</li><li>Integrate partner MCP meaningfully.</li><li>Prepare public repo and visible license.</li><li>Record a demo proving task execution.</li></ul></div>
+            <div class="card p2"><h3>P2 Enhancements</h3><ul><li>Improve UX clarity.</li><li>Make impact concrete for a target community.</li><li>Polish README and architecture explanation.</li></ul></div>
+          </div>
+        </section>
+
+        <section id="actions">
+          <h2>8. Action Plan</h2>
+          <ol>
+            <li><strong>Confirm eligibility</strong>: check age and country/territory rules to avoid disqualification.</li>
+            <li><strong>Select partner track</strong>: choose the MCP server that best supports the intended real-world task.</li>
+            <li><strong>Define task scenario</strong>: write one measurable job the agent can complete end-to-end.</li>
+            <li><strong>Prototype agent</strong>: build the first hosted flow with Gemini and Google Cloud Agent Builder.</li>
+            <li><strong>Integrate MCP</strong>: connect the partner server to a capability that changes what the agent can do.</li>
+            <li><strong>Prepare repository</strong>: make the repo public and add a complete visible open-source license.</li>
+            <li><strong>Record demo</strong>: show the agent planning, using tools, and completing the task in about three minutes.</li>
+            <li><strong>Submit Devpost form</strong>: add project URL, repo, video, track, and final description before deadline.</li>
+          </ol>
+        </section>
+
+        <section id="checklist">
+          <h2>9. Quick Checklist</h2>
+          <div class="grid-3 checklist">
+            <div class="card">
+              <h3>Confirm</h3>
+              <label><input type="checkbox"> Eligibility checked</label>
+              <label><input type="checkbox"> Partner track chosen</label>
+              <label><input type="checkbox"> MCP path confirmed</label>
+              <label><input type="checkbox"> Real-world task defined</label>
+            </div>
+            <div class="card">
+              <h3>Build</h3>
+              <label><input type="checkbox"> Hosted agent works</label>
+              <label><input type="checkbox"> Gemini + Agent Builder used</label>
+              <label><input type="checkbox"> Partner MCP integrated</label>
+              <label><input type="checkbox"> Demo proves multi-step execution</label>
+            </div>
+            <div class="card">
+              <h3>Submit</h3>
+              <label><input type="checkbox"> Public repo URL ready</label>
+              <label><input type="checkbox"> License visible</label>
+              <label><input type="checkbox"> ~3 minute video ready</label>
+              <label><input type="checkbox"> Devpost form complete</label>
+            </div>
+          </div>
+        </section>
+
+        <p class="source-note">Demo source: public Devpost page for Google Cloud Rapid Agent Hackathon, accessed May 27, 2026. This report paraphrases the public brief and preserves exact dates/requirements where needed.</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.querySelectorAll('.checklist input').forEach(input => {
+      input.addEventListener('change', () => {
+        input.parentElement.classList.toggle('checked', input.checked);
+      });
+    });
+  </script>
+</body>
+</html>

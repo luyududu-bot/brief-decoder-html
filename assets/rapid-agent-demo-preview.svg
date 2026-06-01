@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">Brief Decoder HTML demo preview</title>
+  <desc id="desc">A preview image showing a public hackathon brief decoded into an HTML action report.</desc>
+  <rect width="1280" height="760" fill="#f6f7fb"/>
+  <rect x="70" y="54" width="1140" height="132" rx="18" fill="#ffffff" stroke="#d8dee8"/>
+  <text x="102" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#2563eb">BRIEF DECODE HTML DEMO</text>
+  <text x="102" y="138" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800" fill="#111827">Google Cloud Rapid Agent Hackathon</text>
+  <text x="102" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#667085">From dense public brief to requirements, risks, priorities, and a checklist.</text>
+
+  <g transform="translate(70 214)">
+    <rect width="260" height="86" rx="14" fill="#ffffff" stroke="#d8dee8"/>
+    <text x="22" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#667085">Deadline</text>
+    <text x="22" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#111827">Jun 11, 2026</text>
+  </g>
+  <g transform="translate(350 214)">
+    <rect width="260" height="86" rx="14" fill="#ffffff" stroke="#d8dee8"/>
+    <text x="22" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#667085">High-risk requirements</text>
+    <text x="22" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#dc2626">6</text>
+  </g>
+  <g transform="translate(630 214)">
+    <rect width="260" height="86" rx="14" fill="#ffffff" stroke="#d8dee8"/>
+    <text x="22" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#667085">Deliverables</text>
+    <text x="22" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#111827">6</text>
+  </g>
+  <g transform="translate(910 214)">
+    <rect width="300" height="86" rx="14" fill="#ffffff" stroke="#d8dee8"/>
+    <text x="22" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#667085">P0 blockers</text>
+    <text x="22" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#b45309">3</text>
+  </g>
+
+  <rect x="70" y="336" width="520" height="300" rx="18" fill="#ffffff" stroke="#d8dee8"/>
+  <text x="100" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="800" fill="#111827">Non-negotiables</text>
+  <rect x="100" y="410" width="130" height="28" rx="14" fill="#fee2e2"/>
+  <text x="118" y="430" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#dc2626">HIGH RISK</text>
+  <text x="100" y="472" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#111827">Gemini + Agent Builder</text>
+  <text x="100" y="510" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#111827">Partner MCP integration</text>
+  <text x="100" y="548" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#111827">Public repo + visible license</text>
+  <text x="100" y="586" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#111827">Hosted project + demo video</text>
+
+  <rect x="620" y="336" width="590" height="300" rx="18" fill="#111827"/>
+  <text x="650" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="800" fill="#ffffff">Priority Map</text>
+  <rect x="650" y="414" width="150" height="34" rx="17" fill="#fee2e2"/>
+  <text x="678" y="437" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#dc2626">P0 Blockers</text>
+  <text x="650" y="486" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#e5e7eb">Choose track + MCP path</text>
+  <text x="650" y="524" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#e5e7eb">Define one end-to-end agent task</text>
+  <text x="650" y="562" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#e5e7eb">Confirm eligibility and license</text>
+  <rect x="650" y="594" width="270" height="30" rx="15" fill="#d1fae5"/>
+  <text x="672" y="615" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#047857">Actionable HTML report</text>
+</svg>

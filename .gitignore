@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+*.bak
+
+# Keep private source briefs and generated decodes out of the repository.
+private/
+validation/private/
+*_extracted.txt
+*Brief-Decode.md
+*brief-decode.md
+
